@@ -1,0 +1,21 @@
+{
+  "name": "heic-converter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "heic2any": "^0.0.4",
+    "libheif-js": "^1.17.1",
+    "piexifjs": "^1.0.6",
+    "jszip": "^3.10.1"
+  }
+}

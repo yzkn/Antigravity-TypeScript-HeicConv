@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HEIC Converter Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>HEIC Converter Pro</h1>
+        <p>Secure, Client-side Image Conversion</p>
+      </header>
+
+      <main>
+        <div class="converter-container">
+          <div id="drop-zone" class="drop-zone">
+            <div class="drop-content">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p class="drop-text">Drag & Drop images here</p>
+              <p class="drop-subtext">or click to browse</p>
+              <input type="file" id="file-input" multiple accept="image/heic,image/heif,image/jpeg,image/png,image/gif,image/bmp" hidden>
+            </div>
+          </div>
+
+          <div class="settings-panel">
+            <div class="setting-group">
+              <label for="format-select">Output Format</label>
+              <select id="format-select">
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/heic">HEIC</option>
+                <option value="image/gif">GIF</option>
+                <option value="image/bmp">BMP</option>
+              </select>
+            </div>
+            
+            <div class="setting-group" id="quality-group">
+              <label for="quality-slider">Quality: <span id="quality-value">80</span>%</label>
+              <input type="range" id="quality-slider" min="1" max="100" value="80">
+            </div>
+
+            <div class="setting-group checkbox-group">
+              <input type="checkbox" id="metadata-check" checked>
+              <label for="metadata-check">Preserve Metadata (Exif)</label>
+            </div>
+          </div>
+
+          <div class="actions-bar">
+            <button id="convert-all-btn" class="btn primary" disabled>Convert All</button>
+            <button id="download-all-btn" class="btn secondary" disabled>Download All (ZIP)</button>
+            <button id="clear-all-btn" class="btn text">Clear All</button>
+          </div>
+
+          <div id="file-list" class="file-list">
+            <!-- File items will be added here -->
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
